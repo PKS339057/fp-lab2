@@ -1,0 +1,27 @@
+cabal-version: 3.16
+name: fp-lab2
+version: 0.1.0.0
+synopsis: Полиморфный словарь с открытой адресацией
+build-type: Simple
+
+common defaults
+  default-language: GHC2024
+  ghc-options: -Wall -Wextra -Werror
+  build-depends:
+    base >= 4.22 && < 4.23,
+    containers >= 0.8 && < 0.9,
+    hashable == 1.5.1.0
+
+library
+  import: defaults
+  hs-source-dirs: src
+  exposed-modules: OADict
+
+test-suite fp-lab2-test
+  import: defaults
+  type: exitcode-stdio-1.0
+  hs-source-dirs: test
+  main-is: Spec.hs
+  build-depends:
+    fp-lab2,
+    QuickCheck == 2.18.0.0
