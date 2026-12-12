@@ -1,0 +1,3 @@
+# Проверяем оба закона нейтральности явно, поэтому не упрощаем выражения с mempty.
+- ignore: {name: "Monoid law, left identity", within: Main.propLeftIdentity}
+- ignore: {name: "Monoid law, right identity", within: Main.propRightIdentity}
