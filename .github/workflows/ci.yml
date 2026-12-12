@@ -1,0 +1,24 @@
+name: CI
+
+on: push
+
+permissions:
+  contents: read
+
+jobs:
+  lab2:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: GHC 9.14.1 and Cabal 3.18.2.0
+        run: |
+          ghcup install ghc 9.14.1 --set
+          ghcup install cabal 3.18.2.0 --set
+          cabal update
+      - name: HLint 3.10 and Fourmolu 0.21.0.0
+        run: |
+          ghcup config add-release-channel https://raw.githubusercontent.com/haskell/ghcup-metadata/87af203005b260ee66891efe5ffcc8f1dfd02056/ghcup-3rdparty-0.1.0.yaml
+          ghcup install hlint 3.10 --set
+          ghcup install fourmolu 0.21.0.0 --set
+      - name: make check
+        run: make check
